@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Salasanakone</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <main class="container">
+    <header class="app-header">
+      <h1>ICT</h1>
+      <div class="timer" id="timer">Aika: 00:00</div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="start-section" class="card start-card">
+      <h2>Aloita salasanakone</h2>
+      <p class="muted">
+        Luo salasana salasanakoneen ohjeiden mukaisesti mahdollisimman nopeasti.
+        Salasanakone antaa aina 1 tehtävän kerrallaan ja tehtäviä on yhteensä 10.
+        Mitä nopeammin suoritat salasanakoneen, sitä enemmän pisteitä saat.
+      </p>
+      <div class="controls">
+        <button id="startBtn" class="btn primary big">Aloita</button>
+      </div>
+    </section>
+
+    <!-- PASSWORD MACHINE SECTION -->
+    <section id="password-section" class="card hidden">
+      <div class="split-header">
+        <h2>Salasanakone</h2>
+        <div class="pw-timer">
+          <span id="pwTimer">Aika: 00:00</span>
+          <span id="pwScoreLive">Pisteet: 10.00</span>
+          <span id="pwPenalty" class="muted">Pisteet vähenevät 0.10 / 10 s</span>
+        </div>
+      </div>
+
+      <!-- UUSI ISOMPI, BOLDATTU OHJETEKSTI -->
+      <div class="pw-important">
+        <p><strong>1. ÄLÄ KÄYTÄ OMAA SALASANAASI!</strong></p>
+        <p><strong>2. ÄLÄ KÄYTÄ ASIATTOMIA SANOJA SALASANASSASI!</strong></p>
+        <p><strong>3. Ohjeet tulevat näkyviin yksi kerrallaan aina kun olet toteuttanut edellisen. Voit edetä seuraavaan painamalla Enter tai Valmis.</strong></p>
+      </div>
+
+      <ol id="taskList" class="task-list">
+        <li data-rule="len8" class="task">
+          Salasana on <strong>vähintään 8 merkkiä pitkä</strong>.
+        </li>
+        <li data-rule="sum25" class="task hidden">
+          Salasanassa tulee olla numeroita ja niiden <strong>summa tulee olla 25</strong>.
+          <span class="muted">Esim. “vaaoict222” olisi 6.</span>
+        </li>
+        <li data-rule="upper3" class="task hidden">
+          Salasanassa tulee olla <strong>vähintään 3 isoa kirjainta (A–Z)</strong>.
+        </li>
+        <li data-rule="punct" class="task hidden">
+          Salasanassa on oltava <strong>!</strong> ja <strong>?</strong>, eivätkä ne saa olla <strong>vierekkäin</strong>.
+        </li>
+        <li data-rule="vaaoict" class="task hidden">
+          Salasanan tulee sisältää sanat <strong>“vaao”</strong> ja <strong>“ict”</strong> (kirjainkoosta riippumatta),
+          <strong>eivätkä ne saa olla vierekkäin</strong>.
+        </li>
+        <li data-rule="numedges" class="task hidden">
+          Salasana <strong>alkaa numerolla ja päättyy numerolla</strong>.
+        </li>
+        <li data-rule="scandis" class="task hidden">
+          Salasanasta tulee löytyä <strong>ä</strong>, <strong>ö</strong> ja <strong>å</strong> (iso tai pieni kirjain käy).
+        </li>
+        <li data-rule="emotes" class="task hidden">
+          Salasanasta tulee löytyä <strong>vähintään kaksi</strong> näistä hymiöistä:
+          <code>XD</code>, <code>:D</code>, <code>:)</code>, <code>:(</code>,
+          <code>:O</code>, <code>:P</code>, <code>:S</code>, <code>:3</code>, <code>:C</code>.
+        </li>
+        <li data-rule="slang" class="task hidden">
+          Salasanassa tulee olla jokin nettislangisana:
+          <strong>LOL</strong>, <strong>OMG</strong> tai <strong>WTF</strong> (kirjainkoosta riippumatta).
+        </li>
+        <li data-rule="year2025" class="task hidden">
+          Salasanasta tulee löytyä vuosiluku <strong>2025</strong>.
+        </li>
+      </ol>
+
+      <div class="password-box">
+        <label for="passwordInput" class="label">Syötä salasana:</label>
+        <input id="passwordInput" type="text" class="input" maxlength="128" autocomplete="off" />
+      </div>
+
+      <div id="ruleStatus" class="rule-status"></div>
+
+      <div class="controls">
+        <button id="pwSubmit" class="btn primary">Valmis</button>
+        <button id="pwReset" class="btn">Tyhjennä</button>
+      </div>
+
+      <div id="pwMessage" class="message"></div>
+
+      <div id="pwDone" class="success hidden">
+        🎉 Kaikki tehtävät suoritettu! Salasana täyttää kaikki vaatimukset.
+      </div>
+    </section>
+
+    <!-- FINAL SUBMISSION SECTION -->
+    <section id="final-section" class="card hidden">
+      <h2>Lopulliset pisteet</h2>
+      <p id="final-breakdown"></p>
+      <div class="name-field">
+        <label for="playerName" class="label">Nimimerkki tulostauluun:</label>
+        <input id="playerName" class="input" type="text" placeholder="Esim. PixelNinja" maxlength="24"/>
+      </div>
+      <div class="controls">
+        <button id="saveScoreBtn" class="btn primary">Tallenna tulos</button>
+      </div>
+      <div id="saveMsg" class="message"></div>
+      <p class="muted">
+        Tulostaulu on viereisellä näytöllä ja se päivittyy 10 s välein. Käytäthän asiallista nimimerkkiä!
+      </p>
+    </section>
+
+    <footer class="footer">
+      <small>©Atte Käppi</small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

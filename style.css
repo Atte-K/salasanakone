@@ -1,0 +1,280 @@
+:root{
+  /* VAAO-punainen väripaletti */
+  --bg-main:#ffffff;
+  --bg-accent:#ffe5e7;
+  --card:#ffffffd9;
+  --muted:#4a4f57;
+  --text:#1a1b1e;
+
+  --accent:#ED1C24;        /* VAAO punainen */
+  --accent-dark:#c1121c;   /* Syvempi punainen */
+  --border:#dedee3;
+
+  --danger:#ff3737;
+  --ok:#1dbf53;
+}
+
+/* RESET */
+*{ box-sizing:border-box; margin:0; padding:0; }
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+
+  /* VAAO punainen pehmeä gradientti */
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #ffe5e7 35%,
+    #ffb5b8 100%
+  );
+
+  /* korjaus ettei toistu */
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+
+  color:var(--text);
+}
+
+.container{
+  max-width:900px;
+  margin:40px auto;
+  padding:0 16px;
+}
+
+/* HEADER */
+.app-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:16px;
+}
+
+.app-header h1{
+  margin:0;
+  font-size: clamp(22px, 3.5vw, 34px);
+  font-weight:700;
+  color: var(--accent-dark);
+}
+
+/* TIMER */
+.timer{
+  font-weight:700;
+  padding:8px 12px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:#ffffffaa;
+  backdrop-filter: blur(4px);
+  min-width:120px;
+  text-align:center;
+}
+
+/* CARD */
+.card{
+  background: var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.08);
+  margin-bottom:20px;
+  backdrop-filter: blur(6px);
+}
+
+.hidden{ display:none; }
+
+/* START SCREEN */
+.start-card{
+  text-align:center;
+}
+
+.start-card h2{
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight:700;
+  color: var(--accent-dark);
+}
+
+.muted{ color:var(--muted); }
+
+/* BUTTONS */
+.controls{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+}
+
+.btn{
+  background:#ffffff;
+  color:var(--text);
+  border:2px solid var(--border);
+  padding:10px 14px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  transition: background .15s ease, transform .08s ease, border-color .2s;
+}
+
+.btn:hover{
+  background:#ffe2e3;
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.btn.primary{
+  background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+  color:white;
+  border:none;
+}
+
+.btn.primary:hover{
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.btn.big{
+  font-size:1.25rem;
+  padding:16px 22px;
+}
+
+/* PASSWORD MACHINE */
+.split-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:12px;
+}
+
+.pw-timer{
+  color:var(--muted);
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+}
+
+/* RULES */
+.task-list{
+  margin: 8px 0 16px;
+  padding-left: 22px;
+}
+
+.task{
+  margin:6px 0;
+  font-size:1.05rem;
+  line-height:1.3;
+}
+
+.task strong{
+  color: var(--accent-dark);
+}
+
+.task .badge{
+  font-size:12px;
+  padding:2px 8px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  margin-left:8px;
+  color:var(--muted);
+}
+.task .badge.ok{
+  color:var(--ok);
+  border-color:var(--ok);
+}
+.task .badge.fail{
+  color:var(--danger);
+  border-color:var(--danger);
+}
+
+/* INPUT */
+.password-box{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.input{
+  background:#ffffff;
+  border:2px solid var(--border);
+  padding:12px;
+  border-radius:12px;
+  font-size:1.1rem;
+}
+
+.input:focus{
+  border-color: var(--accent);
+  outline:none;
+}
+
+/* RULE STATUS */
+.rule-status{
+  background:#ffffffd0;
+  border:1px dashed var(--border);
+  padding:12px;
+  margin-top:12px;
+  border-radius:12px;
+}
+
+/* MESSAGES */
+.message{
+  border:1px solid #ff9aaa;
+  background:#ffe6ea;
+  color:#991a2d;
+  padding:10px 12px;
+  border-radius:12px;
+  display:none;
+}
+.message.show{
+  display:block;
+}
+
+.success{
+  border:1px solid #9de9be;
+  background:#e4ffe8;
+  color:#14753b;
+  padding:12px;
+  border-radius:12px;
+}
+
+/* FINAL PAGE */
+#final-section .result-password{
+  font-size:1.7rem;
+  font-weight:800;
+  color: var(--accent-dark);
+  margin:16px 0;
+  text-align:center;
+}
+
+.name-field{
+  margin:12px 0;
+}
+
+/* SCOREBOARD TABLE */
+.table{
+  width:100%;
+  border-collapse: collapse;
+}
+.table th, .table td{
+  padding:8px 10px;
+  border-bottom:1px solid var(--border);
+}
+.table th{
+  color:var(--muted);
+  font-weight:600;
+}
+.table .rank{ width:56px; }
+
+.footer{
+  text-align:center;
+  margin-top:20px;
+  color:var(--muted);
+}
+
+/* SHAKE ANIMATION */
+@keyframes shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+.answers.shake{
+  animation: shake .3s linear;
+}

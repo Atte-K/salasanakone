@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tulostaulu</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { padding-top: 14px; }
+    .wrap { max-width:900px; margin:0 auto; padding:0 16px; }
+    .headerbar { max-width:900px; margin:0 auto 10px; padding:0 16px; display:flex; align-items:center; justify-content:space-between; }
+    .muted-small { color: var(--muted); font-size: 0.95rem; }
+    td.password-cell code{
+      word-break: break-all;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="headerbar">
+    <h1 style="margin:0; font-size: clamp(20px, 3vw, 28px);">Tulostaulu</h1>
+    <span id="lastUpdated" class="muted-small">Päivitetty: –</span>
+  </div>
+
+  <div class="wrap card">
+    <table class="table" id="scoreTable">
+      <thead>
+        <tr>
+          <th class="rank">#</th>
+          <th>Nimi</th>
+          <th>Pisteet</th>
+          <th>Salasana</th>
+          <th>Aika</th>
+        </tr>
+      </thead>
+      <tbody id="scoreBody">
+        <tr><td colspan="5">Ei tuloksia vielä.</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Sivu päivittyy automaattisesti 10 sekunnin välein.</p>
+  </div>
+
+  <script>
+    const key = "messup_scores";
+    const bodyEl = document.getElementById("scoreBody");
+    const lastUpdated = document.getElementById("lastUpdated");
+
+    function fmtTime(iso){
+      try {
+        const d = new Date(iso);
+        const dd = d.toLocaleDateString(undefined, { year:'numeric', month:'2-digit', day:'2-digit' });
+        const tt = d.toLocaleTimeString(undefined, { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+        return dd + " " + tt;
+      } catch(e){ return iso; }
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function render(){
+      const raw = localStorage.getItem(key);
+      const list = raw ? JSON.parse(raw) : [];
+      // Lajittelu: eniten pisteitä ensin, sitten uusin
+      const sorted = list.sort((a,b)=> b.score - a.score || new Date(b.when) - new Date(a.when));
+
+      bodyEl.innerHTML = "";
+      if (sorted.length === 0){
+        bodyEl.innerHTML = `<tr><td colspan="5">Ei tuloksia vielä.</td></tr>`;
+      } else {
+        sorted.forEach((row, i)=>{
+          const tr = document.createElement("tr");
+          const safeName = escapeHtml(row.name || "Nimetön");
+          const safePwd  = escapeHtml(row.password || "");
+          tr.innerHTML = `
+            <td class="rank">${i+1}</td>
+            <td>${safeName}</td>
+            <td>${Number(row.score).toFixed(2)}</td>
+            <td class="password-cell"><code>${safePwd}</code></td>
+            <td>${fmtTime(row.when)}</td>
+          `;
+          bodyEl.appendChild(tr);
+        });
+      }
+      lastUpdated.textContent = "Päivitetty: " + fmtTime(new Date().toISOString());
+    }
+
+    setInterval(render, 10000);
+    render();
+  </script>
+</body>
+</html>
